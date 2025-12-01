@@ -44,3 +44,21 @@ cd [project-name]
 | anchor deploy | Value for Row 2 |
 | anchor clean | Value for Row 2 |
 | anchor keys | Value for Row 2 |
+
+
+🎯 Program Core: Stablecoin Tipping Logic
+
+The protocol's core is the tip_with_stablecoin instruction, located in programs/tip-app/src/lib.rs. This instruction securely facilitates the transfer of SPL Tokens (e.g., stablecoins) between a sender and a receiver on Solana.
+
+1. Cross-Program Invocation (CPI)
+The actual movement of tokens is executed via a Cross-Program Invocation (CPI) to the official SPL Token Program. Our Anchor program serves only as a secure intermediary, checking permissions before instructing the authoritative SPL Token Program to execute the Transfer instruction. This design leverages the proven security and audits of the native token program.
+
+2. Security and Account Constraints
+The program enforces strict validation on the accounts passed into the TipToken context to prevent unauthorized transfers and ensure data integrity.
+
+3. Error Handling
+The program includes custom error handling:
+
+TipAmountIsZero: Thrown if the user attempts to send an amount of zero.
+
+All other critical errors, such as Insufficient Token Funds, are automatically handled and returned by the underlying SPL Token Program during the CPI call, providing robust, built-in security.
